@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshCart — Groceries & Daily Essentials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var now = new Date();
+          var hour = now.getHours();
+          var isNight = hour >= 19 || hour < 6;
+          var keyDate = new Date(now);
+          if (hour < 6) keyDate.setDate(keyDate.getDate() - 1);
+          var windowKey =
+            keyDate.getFullYear() +
+            '-' +
+            String(keyDate.getMonth() + 1).padStart(2, '0') +
+            '-' +
+            String(keyDate.getDate()).padStart(2, '0') +
+            ':' +
+            (isNight ? 'night' : 'day');
+          var raw = localStorage.getItem('freshcart_theme_override_v1');
+          var saved = raw ? JSON.parse(raw) : null;
+          var theme = saved && saved.windowKey === windowKey ? saved.theme : isNight ? 'dark' : 'light';
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-stone-50 text-stone-900 antialiased transition-colors duration-200 dark:bg-stone-950 dark:text-stone-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
