@@ -6,6 +6,7 @@ import { useAddReview, useReviews } from '../../hooks/useQueries';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { reviewSchema, type ReviewFormValues } from '../../lib/validators';
+import { sanitizeUserText } from '../../lib/security';
 import { cn, formatDate } from '../../lib/utils';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
@@ -57,10 +58,10 @@ export function ProductReviews({
     try {
       await addReview.mutateAsync({
         productId,
-        authorName: values.authorName,
+        authorName: sanitizeUserText(values.authorName),
         rating: values.rating,
-        title: values.title,
-        comment: values.comment,
+        title: sanitizeUserText(values.title),
+        comment: sanitizeUserText(values.comment),
       });
       showToast({
         variant: 'success',

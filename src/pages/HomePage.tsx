@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, Clock, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { useCategories, useProducts } from '../hooks/useQueries';
 import { ProductCard } from '../components/product/ProductCard';
@@ -7,6 +8,7 @@ import { ProductCardSkeleton } from '../components/ui/Skeleton';
 import { Button } from '../components/ui/Button';
 
 export default function HomePage() {
+  const { t } = useTranslation();
   const { data: categories = [] } = useCategories();
   // Single cached query instead of two parallel fetches on first load
   const { data: allProducts = [], isLoading } = useProducts();
@@ -40,14 +42,13 @@ export default function HomePage() {
           <div className="relative z-10 lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-emerald-50 backdrop-blur">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              Freshness delivered in 30 minutes
+              {t('hero.badge')}
             </span>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl lg:leading-[1.1]">
-              Fresh groceries & daily essentials, right to your door.
+              {t('hero.title')}
             </h1>
             <p className="mt-4 max-w-xl text-sm text-emerald-100 sm:text-base">
-              Shop farm-picked organic produce, pasture-raised dairy, artisan bakery, and pantry
-              staples with zero hassle and transparent pricing.
+              {t('hero.subtitle')}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/products">
@@ -55,7 +56,7 @@ export default function HomePage() {
                   size="lg"
                   className="bg-white text-emerald-800 hover:bg-emerald-50"
                 >
-                  Shop Now
+                  {t('hero.shopNow')}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
@@ -66,7 +67,7 @@ export default function HomePage() {
                   className="border border-white/30 text-white hover:bg-white/10"
                 >
                   <Leaf className="h-4 w-4" />
-                  Browse Organic
+                  {t('hero.browseOrganic')}
                 </Button>
               </Link>
             </div>

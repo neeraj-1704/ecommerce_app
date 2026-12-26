@@ -73,3 +73,12 @@
     transform: scaleX(0);
   }
 }
+
+/* Sleek dark-mode styling for OpenStreetMap tiles */
+.dark .leaflet-tile-pane {
+  filter: brightness(0.82) invert(1) contrast(0.92) hue-rotate(185deg) saturate(0.6);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}

@@ -3,15 +3,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   AlertTriangle,
+  BarChart3,
   Boxes,
   Check,
   ClipboardCheck,
-  Leaf,
   PackageCheck,
-  Pencil,
   Plus,
   Search,
-  Trash2,
   UserCheck,
   Users,
   X,
@@ -40,8 +38,10 @@ import { Input } from '../components/ui/Input';
 import { Badge } from '../components/ui/Badge';
 import { Skeleton } from '../components/ui/Skeleton';
 import { ImageUploadField } from '../components/ui/ImageUploadField';
+import { AdminAnalytics } from '../components/admin/AdminAnalytics';
+import { ProductsDataTable } from '../components/admin/ProductsDataTable';
 
-type AdminTab = 'products' | 'approvals' | 'users';
+type AdminTab = 'products' | 'analytics' | 'approvals' | 'users';
 
 const DEFAULT_FORM_VALUES: ProductFormValues = {
   name: '',
@@ -361,6 +361,7 @@ export default function AdminPage() {
       <div className="mt-6 flex flex-wrap gap-2 border-b border-stone-200 pb-3 dark:border-stone-800">
         {[
           { id: 'products' as const, label: 'Products', icon: Boxes, count: outOfStockCount ? undefined : undefined },
+          { id: 'analytics' as const, label: 'Analytics', icon: BarChart3, count: undefined },
           { id: 'approvals' as const, label: 'Product Approvals', icon: ClipboardCheck, count: pendingRequestsCount },
           { id: 'users' as const, label: 'User Approvals', icon: Users, count: pendingUsersCount },
         ].map(({ id, label, icon: Icon, count }) => (
@@ -440,118 +441,24 @@ export default function AdminPage() {
                 ))}
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[680px] text-left text-sm">
-                  <thead className="border-b border-stone-200 bg-stone-50 text-xs font-semibold uppercase text-stone-500 dark:border-stone-800 dark:bg-stone-950/60 dark:text-stone-400">
-                    <tr>
-                      <th className="px-4 py-3">Product</th>
-                      <th className="px-4 py-3">Category</th>
-                      <th className="px-4 py-3">Price</th>
-                      <th className="px-4 py-3">Stock</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-4 py-3 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
-                    {filtered.map((product) => (
-                      <tr
-                        key={product.id}
-                        className="transition-colors hover:bg-stone-50/70 dark:hover:bg-stone-800/40"
-                      >
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-3">
-                            <img
-                              src={product.image}
-                              alt={product.name}
-                              className="h-11 w-11 shrink-0 rounded-lg border border-stone-200 object-cover dark:border-stone-700"
-                            />
-                            <div>
-                              <p className="font-semibold text-stone-900 dark:text-stone-100">
-                                {product.name}
-                              </p>
-                              <p className="text-xs text-stone-500 dark:text-stone-400">
-                                {product.brand} • {product.unit}
-                              </p>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 text-xs font-medium text-stone-600 dark:text-stone-300">
-                          {categories.find((c) => c.id === product.category)?.name ?? product.category}
-                        </td>
-                        <td className="px-4 py-3 tabular-nums">
-                          <span className="font-bold text-stone-900 dark:text-stone-100">
-                            {formatCurrency(product.price)}
-                          </span>
-                          {product.originalPrice && (
-                            <span className="ml-1.5 text-xs text-stone-400 line-through">
-                              {formatCurrency(product.originalPrice)}
-                            </span>
-                          )}
-                        </td>
-                        <td className="px-4 py-3 font-medium text-stone-700 tabular-nums dark:text-stone-300">
-                          {product.stockCount}
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="flex flex-wrap gap-1.5">
-                            <Badge tone={product.inStock ? 'emerald' : 'rose'}>
-                              {product.inStock ? 'In stock' : 'Out of stock'}
-                            </Badge>
-                            {product.isOrganic && (
-                              <Badge tone="stone">
-                                <Leaf className="mr-1 h-3 w-3" />
-                                Organic
-                              </Badge>
-                            )}
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          {confirmDeleteId === product.id ? (
-                            <div className="inline-flex items-center gap-1.5">
-                              <Button
-                                size="sm"
-                                variant="danger"
-                                isLoading={deleteProduct.isPending || submitChangeRequest.isPending}
-                                onClick={() => handleDelete(product)}
-                              >
-                                {isSuperAdmin ? 'Delete' : 'Request Delete'}
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                onClick={() => setConfirmDeleteId(null)}
-                              >
-                                Cancel
-                              </Button>
-                            </div>
-                          ) : (
-                            <div className="inline-flex items-center gap-1">
-                              <button
-                                type="button"
-                                onClick={() => openEditModal(product)}
-                                aria-label={`Edit ${product.name}`}
-                                className="rounded-lg p-2 text-stone-500 hover:bg-emerald-50 hover:text-emerald-700 dark:text-stone-400 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-400"
-                              >
-                                <Pencil className="h-4 w-4" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setConfirmDeleteId(product.id)}
-                                aria-label={`Delete ${product.name}`}
-                                className="rounded-lg p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-600 dark:text-stone-400 dark:hover:bg-rose-950/60 dark:hover:text-rose-400"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </button>
-                            </div>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ProductsDataTable
+                products={filtered}
+                categories={categories}
+                isSuperAdmin={isSuperAdmin}
+                confirmDeleteId={confirmDeleteId}
+                isDeleting={deleteProduct.isPending || submitChangeRequest.isPending}
+                onEdit={openEditModal}
+                onRequestDelete={setConfirmDeleteId}
+                onConfirmDelete={handleDelete}
+              />
             )}
           </div>
         </>
+      )}
+
+      {/* TAB: ANALYTICS (RECHARTS) */}
+      {tab === 'analytics' && (
+        <AdminAnalytics products={products} categories={categories} />
       )}
 
       {/* TAB 2: PRODUCT APPROVALS (MAKER-CHECKER QUEUE) */}

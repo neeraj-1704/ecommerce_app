@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Heart,
   Leaf,
@@ -16,8 +17,10 @@ import { useWishlistStore } from '../../store/useWishlistStore';
 import { useAuth } from '../../context/AuthContext';
 import { cn, formatCurrency } from '../../lib/utils';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Header() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,11 +41,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur transition-colors dark:border-stone-800 dark:bg-stone-900/95">
       {/* Top announcement bar */}
       <div className="bg-emerald-700 px-4 py-1.5 text-center text-xs font-medium text-emerald-50 dark:bg-emerald-800">
-        Free delivery on orders over <span className="font-bold text-white">$35</span> • Use code{' '}
-        <span className="rounded bg-emerald-800 px-1.5 py-0.5 font-mono font-bold text-white dark:bg-emerald-950">
-          FRESH10
-        </span>{' '}
-        for 10% off
+        {t('announcement')}
       </div>
 
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
@@ -69,7 +68,7 @@ export function Header() {
             type="search"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            placeholder="Search milk, avocados, sourdough, coffee..."
+            placeholder={t('searchPlaceholder')}
             aria-label="Search groceries"
             className="h-10 w-full rounded-xl border border-stone-200 bg-stone-50 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 transition-colors focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-500 dark:focus:bg-stone-900 dark:focus:ring-emerald-900/50"
           />
@@ -128,6 +127,7 @@ export function Header() {
           </Link>
 
           <ThemeToggle />
+          <LanguageSwitcher />
 
           {isAuthenticated && user ? (
             <div className="relative">
