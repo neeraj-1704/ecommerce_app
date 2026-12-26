@@ -1,3 +1,4 @@
+import { env } from '@/config/env';
 import { CATEGORIES, PRODUCTS } from '@/features/products/api/catalog';
 import { readStoredAccounts, saveStoredAccounts } from '@/features/auth';
 import type {
@@ -17,6 +18,29 @@ const ORDERS_STORAGE_KEY = 'freshcart_orders_v1';
 const REVIEWS_STORAGE_KEY = 'freshcart_reviews_v1';
 const CATALOG_STORAGE_KEY = 'freshcart_catalog_v2';
 const CHANGE_REQUESTS_KEY = 'freshcart_change_requests_v1';
+
+/**
+ * Calls the standalone Node.js REST API (`../freshcart-server/server.mjs`) via Vite's `/api` proxy.
+ */
+async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${env.apiBaseUrl}${path}`, {
+    ...init,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(init?.headers ?? {}),
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`API ${response.status}: ${response.statusText}`);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return (await response.json()) as T;
+}
 
 function readChangeRequests(): ChangeRequest[] {
   try {
@@ -136,10 +160,30 @@ function saveStoredOrders(orders: Order[]): void {
 
 export const api = {
   async getCategories(): Promise<Category[]> {
-    return CATEGORIES;
+    try {
+      return await requestJson<Category[]>('/categories');
+    } catch {
+      return CATEGORIES;
+    }
   },
 
   async getProducts(filters: ProductFilters = {}): Promise<Product[]> {
+    try {
+      const params = new URLSearchParams();
+      if (filters.category && filters.category !== 'all') params.set('category', filters.category);
+      if (filters.query && filters.query.trim()) params.set('q', filters.query.trim());
+      if (filters.organicOnly) params.set('organicOnly', 'true');
+      if (filters.inStockOnly) params.set('inStockOnly', 'true');
+      if (typeof filters.minPrice === 'number') params.set('minPrice', String(filters.minPrice));
+      if (typeof filters.maxPrice === 'number') params.set('maxPrice', String(filters.maxPrice));
+      if (filters.sort) params.set('sort', filters.sort);
+
+      const qs = params.toString();
+      return await requestJson<Product[]>(qs ? `/products?${qs}` : '/products');
+    } catch {
+      // Fallback to local catalog if Node.js backend is not running
+    }
+
     let results = [...readCatalog()];
 
     if (filters.category && filters.category !== 'all') {
@@ -200,13 +244,21 @@ export const api = {
   },
 
   async getProductById(id: string): Promise<Product | null> {
-    return readCatalog().find((p) => p.id === id || p.slug === id) ?? null;
+    try {
+      return await requestJson<Product>(`/products/${encodeURIComponent(id)}`);
+    } catch {
+      return readCatalog().find((p) => p.id === id || p.slug === id) ?? null;
+    }
   },
 
   async getRelatedProducts(product: Product): Promise<Product[]> {
-    return readCatalog()
-      .filter((p) => p.category === product.category && p.id !== product.id)
-      .slice(0, 4);
+    try {
+      return await requestJson<Product[]>(`/products/${encodeURIComponent(product.id)}/related`);
+    } catch {
+      return readCatalog()
+        .filter((p) => p.category === product.category && p.id !== product.id)
+        .slice(0, 4);
+    }
   },
 
   async createProduct(input: {
@@ -222,6 +274,14 @@ export const api = {
     isOrganic?: boolean;
     isFeatured?: boolean;
   }): Promise<Product> {
+    try {
+      return await requestJson<Product>('/products', {
+        method: 'POST',
+        body: JSON.stringify(input),
+      });
+    } catch {
+      // Fallback to local storage if Node.js backend is not running
+    }
     await delay(250);
     const catalog = readCatalog();
     const id = `p-${Date.now()}`;
@@ -271,6 +331,14 @@ export const api = {
       isFeatured?: boolean;
     }
   ): Promise<Product> {
+    try {
+      return await requestJson<Product>(`/products/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(patch),
+      });
+    } catch {
+      // Fallback to local storage if Node.js backend is not running
+    }
     await delay(250);
     const catalog = readCatalog();
     const existing = catalog.find((p) => p.id === id);
@@ -300,18 +368,36 @@ export const api = {
   },
 
   async deleteProduct(id: string): Promise<void> {
+    try {
+      await requestJson<void>(`/products/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      return;
+    } catch {
+      // Fallback to local storage if Node.js backend is not running
+    }
     await delay(200);
     const next = readCatalog().filter((p) => p.id !== id);
     saveCatalog(next);
   },
 
   async getOrders(userId: string): Promise<Order[]> {
-    return readStoredOrders()
-      .filter((order) => order.userId === userId)
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    try {
+      return await requestJson<Order[]>(`/orders?userId=${encodeURIComponent(userId)}`);
+    } catch {
+      return readStoredOrders()
+        .filter((order) => order.userId === userId)
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    }
   },
 
   async createOrder(orderInput: Omit<Order, 'id' | 'createdAt' | 'status'>): Promise<Order> {
+    try {
+      return await requestJson<Order>('/orders', {
+        method: 'POST',
+        body: JSON.stringify(orderInput),
+      });
+    } catch {
+      // Fallback to local storage if Node.js backend is not running
+    }
     await delay(250);
     const newOrder: Order = {
       ...orderInput,
@@ -325,16 +411,28 @@ export const api = {
   },
 
   async getReviews(productId: string): Promise<ProductReview[]> {
-    const custom = readStoredReviews().filter((r) => r.productId === productId);
-    const seeded = SEED_REVIEWS[productId] ?? [];
-    return [...custom, ...seeded].sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
+    try {
+      return await requestJson<ProductReview[]>(`/reviews?productId=${encodeURIComponent(productId)}`);
+    } catch {
+      const custom = readStoredReviews().filter((r) => r.productId === productId);
+      const seeded = SEED_REVIEWS[productId] ?? [];
+      return [...custom, ...seeded].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+    }
   },
 
   async addReview(
     input: Omit<ProductReview, 'id' | 'createdAt' | 'verifiedPurchase'>
   ): Promise<ProductReview> {
+    try {
+      return await requestJson<ProductReview>('/reviews', {
+        method: 'POST',
+        body: JSON.stringify(input),
+      });
+    } catch {
+      // Fallback to local storage if Node.js backend is not running
+    }
     await delay(300);
     const newReview: ProductReview = {
       ...input,
