@@ -3,6 +3,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
 import { LoginPromptToast } from './LoginPromptToast';
+import { AIAssistantWidget } from '../ai/AIAssistantWidget';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 
 export function RootLayout() {
@@ -17,6 +18,7 @@ export function RootLayout() {
       <Footer />
       <CartDrawer />
       <LoginPromptToast />
+      <AIAssistantWidget />
     </div>
   );
 }

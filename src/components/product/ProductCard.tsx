@@ -30,7 +30,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white transition-all hover:border-emerald-300 hover:shadow-md dark:border-stone-800 dark:bg-stone-900 dark:hover:border-emerald-700">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg dark:border-stone-800 dark:bg-stone-900 dark:hover:border-emerald-700">
       <div className="relative overflow-hidden bg-stone-100 dark:bg-stone-800">
         <Link to={`/products/${product.slug}`} className="block aspect-[4/3] w-full overflow-hidden">
           <img
@@ -64,7 +64,7 @@ export function ProductCard({ product }: { product: Product }) {
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
-          className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-stone-500 shadow-sm backdrop-blur transition-colors hover:text-rose-500"
+          className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-stone-500 shadow-sm backdrop-blur transition-all duration-150 hover:scale-110 hover:text-rose-500 active:scale-90"
         >
           <Heart
             className={cn('h-4 w-4', isWishlisted && 'fill-rose-500 text-rose-500')}
@@ -117,7 +117,7 @@ export function ProductCard({ product }: { product: Product }) {
             <button
               type="button"
               onClick={handleAdd}
-              className="inline-flex h-8 items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white"
+              className="inline-flex h-8 items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-700 transition-all duration-150 hover:bg-emerald-600 hover:text-white hover:shadow-sm active:scale-95 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white"
             >
               <Plus className="h-3.5 w-3.5" />
               Add

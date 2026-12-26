@@ -181,8 +181,8 @@ export default function CheckoutPage() {
                     className={cn(
                       'flex cursor-pointer items-center justify-between rounded-xl border p-3.5 transition-colors',
                       active
-                        ? 'border-emerald-600 bg-emerald-50/70 dark:border-emerald-500 dark:bg-emerald-950/50'
-                        : 'border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800'
+                        ? 'border-emerald-600 bg-emerald-50/70 shadow-sm dark:border-emerald-500 dark:bg-emerald-950/50'
+                        : 'border-stone-200 transition-all duration-150 hover:border-emerald-300 hover:bg-stone-50 hover:shadow-sm dark:border-stone-700 dark:hover:border-emerald-700 dark:hover:bg-stone-800'
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -226,8 +226,8 @@ export default function CheckoutPage() {
                     className={cn(
                       'flex cursor-pointer flex-col gap-1 rounded-xl border p-3.5 transition-colors',
                       active
-                        ? 'border-emerald-600 bg-emerald-50/70 dark:border-emerald-500 dark:bg-emerald-950/50'
-                        : 'border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800'
+                        ? 'border-emerald-600 bg-emerald-50/70 shadow-sm dark:border-emerald-500 dark:bg-emerald-950/50'
+                        : 'border-stone-200 transition-all duration-150 hover:border-emerald-300 hover:bg-stone-50 hover:shadow-sm dark:border-stone-700 dark:hover:border-emerald-700 dark:hover:bg-stone-800'
                     )}
                   >
                     <div className="flex items-center justify-between">

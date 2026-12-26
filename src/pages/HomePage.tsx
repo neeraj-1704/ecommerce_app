@@ -130,15 +130,17 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-100">
-              Shop by Category
+              {t('sections.shopByCategory')}
             </h2>
-            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">Everything you need for the week ahead.</p>
+            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+              {t('sections.shopByCategorySub')}
+            </p>
           </div>
           <Link
             to="/products"
             className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
           >
-            View all
+            {t('sections.viewAll')}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -166,9 +168,11 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-100">
-              Weekly Favorites
+              {t('sections.weeklyFavorites')}
             </h2>
-            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">Most loved staples by FreshCart shoppers.</p>
+            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+              {t('sections.weeklyFavoritesSub')}
+            </p>
           </div>
           <Link
             to="/products"
@@ -193,10 +197,10 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-              Limited-time savings
+              {t('sections.limitedSavings')}
             </span>
             <h2 className="mt-1 text-xl font-bold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-100">
-              Today&apos;s Best Deals
+              {t('sections.bestDeals')}
             </h2>
           </div>
           <Link

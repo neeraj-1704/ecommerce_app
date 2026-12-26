@@ -39,7 +39,7 @@ export function CartDrawer() {
         onClick={closeDrawer}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl dark:bg-stone-900">
+      <aside className="relative z-10 flex h-full w-full max-w-md animate-[slideInRight_0.25s_ease-out] flex-col bg-white shadow-2xl dark:bg-stone-900">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4 dark:border-stone-800">
           <div className="flex items-center gap-2">
@@ -105,7 +105,10 @@ export function CartDrawer() {
           ) : (
             <ul className="divide-y divide-stone-100 dark:divide-stone-800">
               {items.map(({ product, quantity }) => (
-                <li key={product.id} className="flex gap-3 py-3.5">
+                <li
+                  key={product.id}
+                  className="-mx-2 flex gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-stone-50 dark:hover:bg-stone-800/40"
+                >
                   <Link
                     to={`/products/${product.slug}`}
                     onClick={closeDrawer}

@@ -1,43 +1,31 @@
 # FreshCart — Groceries & Daily Essentials E-Commerce Store
 
-A production-style frontend e-commerce app built from scratch following the roadmap in [`../Readme.md`](../Readme.md).
+A production-style React 19 + TypeScript (strict) e-commerce application built with Vite, Tailwind CSS v4, React Router v7, TanStack Query v5, Zustand v5, React Hook Form + Zod, Leaflet, Recharts, TanStack Table v8, react-i18next, and a RAG-powered AI Shopping Agent.
 
-## Tech Stack
-- **React 19 + TypeScript (Strict Mode)** bundled with **Vite**
-- **Tailwind CSS v4** for styling & design tokens
-- **React Router v7** for nested layouts, URL-synced search/filters, protected routes, and lazy-loaded route chunks
-- **TanStack Query v5** for async server-state caching, loading skeletons, and mutations
-- **React Context API** (`AuthContext`, `ToastContext`) for low-frequency shared session & UI state
-- **Zustand v5** (with `persist` middleware) for high-frequency client state (`useCartStore`, `useWishlistStore`)
-- **React Hook Form + Zod** for type-safe form handling & validation (login, register, promo codes, checkout)
-- **Error Boundary** for graceful render error recovery
+## Key Features
+- **100-Product Catalog & Discovery:** 8 categories, URL-synced search/filter/sort, debounced search, price presets, `IntersectionObserver` infinite scroll, and product detail pages with customer reviews & ratings.
+- **Cart, Wishlist & Checkout:** Persisted Zustand cart (promo codes `FRESH10`/`SAVE20`, $35 free-delivery meter), slide-over cart drawer, dedicated `/wishlist` page, Zod-validated checkout, and sandbox **Stripe/Razorpay** test-mode payment modal.
+- **Auth & Hidden RBAC:** Instant signup/login with centered drop-down login toaster, toast feedback on all states, protected `/checkout` & `/orders`, and hidden Admin/Super Admin roles (zero public Admin exposure).
+- **Admin Dashboard + Maker–Checker (`/admin`):** Clean modular tabs with `@tanstack/react-table` v8 sortable table, **Recharts** analytics charts, **drag-and-drop file upload with live preview**, **optimistic delete with rollback & Undo toast**, and Admin → Super Admin approval queue.
+- **Live Delivery Tracking Map (`/orders`):** Real interactive **Leaflet + OpenStreetMap** map showing FreshCart Store, animated Delivery Partner, and Customer GPS pin with ETA & distance.
+- **RAG AI Shopping Agent (`FreshAI`):** Draggable floating chat widget backed by a hybrid TF-IDF/cosine similarity retriever over live products & store policies, supporting cart actions, meal bundles, and optional `VITE_AI_API_URL` backend LLM delegation.
+- **Theme, i18n & Quality:** Auto dark mode at 7:00 PM (with one-click override), English/Hindi (`react-i18next`), `ErrorBoundary` + Sentry-ready error logger, input sanitization, `prefers-reduced-motion`, route-level code splitting, and **Vitest + React Testing Library** tests.
 
 ## Getting Started
-
-```bash
-cd freshcart
+```powershell
 npm install
-npm run dev
+npm run dev      # start dev server
+npm test         # run unit & component tests
+npm run build    # strict TypeScript check + production build
 ```
 
-## Demo Credentials & Promo Codes
-- **Email:** `demo@freshcart.com`
-- **Password:** `password123`
-- **Promo codes:** `FRESH10` (10% off orders $20+), `SAVE20` (20% off orders $50+)
+## Demo Accounts
+- **Customer:** `demo@freshcart.com` / `password123`
+- **Admin (Maker):** `admin@freshcart.com` / `admin123`
+- **Super Admin (Checker):** `superadmin@freshcart.com` / `super123`
 
-## Folder Structure
-```
-src/
-  api/          # Simulated REST API client with realistic latency
-  components/
-    layout/     # Header, Footer, CartDrawer, ProtectedRoute, RootLayout
-    product/    # ProductCard, CategoryPills, QuantityStepper
-    ui/         # Button, Input, Badge, Skeleton, EmptyState, ErrorBoundary
-  context/      # AuthContext, ToastContext
-  data/         # Grocery & daily essentials catalog (26 items, 8 categories)
-  hooks/        # TanStack Query hooks & useDebounce
-  lib/          # queryClient, validators (Zod), currency/date utils
-  pages/        # Home, Products, ProductDetail, Cart, Checkout, Orders, Login, Register
-  store/        # Zustand persisted stores (cart, wishlist)
-  types/        # Shared TypeScript interfaces
+## Deployment (SPA Rewrite)
+Add `vercel.json` (Vercel) or `public/_redirects` (Netlify) so React Router routes resolve cleanly on refresh:
+```json
+{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
 ```

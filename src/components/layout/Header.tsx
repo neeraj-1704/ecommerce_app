@@ -116,7 +116,7 @@ export function Header() {
             to="/wishlist"
             aria-label={`Wishlist (${wishlistCount} saved)`}
             title="Saved Wishlist"
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 active:scale-95 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
           >
             <Heart className="h-4 w-4" />
             {wishlistCount > 0 && (
@@ -209,7 +209,7 @@ export function Header() {
             type="button"
             onClick={openDrawer}
             aria-label={`Open cart (${totalItems} items)`}
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md active:scale-95"
           >
             <div className="relative">
               <ShoppingCart className="h-4 w-4" />
