@@ -3,15 +3,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Banknote, CheckCircle2, Clock, CreditCard, MapPin, Smartphone } from 'lucide-react';
-import { useCartStore } from '../store/useCartStore';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
-import { useCreateOrder } from '../hooks/useQueries';
-import { checkoutSchema, type CheckoutFormValues } from '../lib/validators';
-import { DELIVERY_SLOTS, cn, formatCurrency } from '../lib/utils';
-import { Input } from '../components/ui/Input';
-import { Button } from '../components/ui/Button';
-import { TestPaymentModal } from '../components/checkout/TestPaymentModal';
+import { useCartStore } from '@/features/cart';
+import { useAuth } from '@/features/auth';
+import { useToast } from '@/app/ToastContext';
+import { useCreateOrder } from '@/features/orders';
+import { checkoutSchema, type CheckoutFormValues } from '@/lib/validators';
+import { DELIVERY_SLOTS, cn, formatCurrency } from '@/utils';
+import { Input } from '@/components/ui/Input';
+import { Button } from '@/components/ui/Button';
+import { TestPaymentModal } from '@/features/orders';
 
 export default function CheckoutPage() {
   const navigate = useNavigate();

@@ -8,17 +8,17 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { useProduct, useRelatedProducts } from '../hooks/useQueries';
-import { useCartStore } from '../store/useCartStore';
-import { useWishlistStore } from '../store/useWishlistStore';
-import { useToast } from '../context/ToastContext';
-import { cn, formatCurrency, getDiscountPercent } from '../lib/utils';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
-import { Skeleton } from '../components/ui/Skeleton';
-import { QuantityStepper } from '../components/product/QuantityStepper';
-import { ProductCard } from '../components/product/ProductCard';
-import { ProductReviews } from '../components/product/ProductReviews';
+import { useProduct, useRelatedProducts } from '@/features/products';
+import { useCartStore } from '@/features/cart';
+import { useWishlistStore } from '@/features/cart';
+import { useToast } from '@/app/ToastContext';
+import { cn, formatCurrency, getDiscountPercent } from '@/utils';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { QuantityStepper } from '@/features/products';
+import { ProductCard } from '@/features/products';
+import { ProductReviews } from '@/features/products';
 
 export default function ProductDetailPage() {
   const { productId } = useParams<{ productId: string }>();

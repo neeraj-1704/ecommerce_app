@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag } from 'lucide-react';
-import { useWishlistStore } from '../store/useWishlistStore';
-import { useProducts } from '../hooks/useQueries';
-import { ProductCard } from '../components/product/ProductCard';
-import { EmptyState } from '../components/ui/EmptyState';
-import { ProductCardSkeleton } from '../components/ui/Skeleton';
-import { Button } from '../components/ui/Button';
+import { useWishlistStore } from '@/features/cart';
+import { useProducts } from '@/features/products';
+import { ProductCard } from '@/features/products';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ProductCardSkeleton } from '@/components/ui/Skeleton';
+import { Button } from '@/components/ui/Button';
 
 export default function WishlistPage() {
   const wishlistIds = useWishlistStore((s) => s.productIds);

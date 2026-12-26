@@ -2,13 +2,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, ShoppingBag, Tag, Trash2, Truck, X } from 'lucide-react';
-import { useCartStore } from '../store/useCartStore';
-import { useToast } from '../context/ToastContext';
-import { FREE_DELIVERY_THRESHOLD, PROMO_CODES, formatCurrency } from '../lib/utils';
-import { promoSchema, type PromoFormValues } from '../lib/validators';
-import { QuantityStepper } from '../components/product/QuantityStepper';
-import { Button } from '../components/ui/Button';
-import { EmptyState } from '../components/ui/EmptyState';
+import { useCartStore } from '@/features/cart';
+import { useToast } from '@/app/ToastContext';
+import { FREE_DELIVERY_THRESHOLD, PROMO_CODES, formatCurrency } from '@/utils';
+import { promoSchema, type PromoFormValues } from '@/lib/validators';
+import { QuantityStepper } from '@/features/products';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
 
 export default function CartPage() {
   const navigate = useNavigate();

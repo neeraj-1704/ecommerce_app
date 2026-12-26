@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { ImagePlus, Link2, Trash2, Upload } from 'lucide-react';
-import { cn } from '../../lib/utils';
+import { cn } from '@/utils';
 
 interface ImageUploadFieldProps {
   value: string;

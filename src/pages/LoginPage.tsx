@@ -3,11 +3,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Leaf, Sparkles } from 'lucide-react';
-import { loginSchema, type LoginFormValues } from '../lib/validators';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
-import { Input } from '../components/ui/Input';
-import { Button } from '../components/ui/Button';
+import { loginSchema, type LoginFormValues } from '@/lib/validators';
+import { useAuth } from '@/features/auth';
+import { useToast } from '@/app/ToastContext';
+import { Input } from '@/components/ui/Input';
+import { Button } from '@/components/ui/Button';
 
 export default function LoginPage() {
   const navigate = useNavigate();

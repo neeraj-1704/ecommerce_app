@@ -3,8 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import LoginPage from '../LoginPage';
-import { AuthProvider } from '../../context/AuthContext';
-import { ToastProvider } from '../../context/ToastContext';
+import { AuthProvider } from '@/features/auth';
+import { ToastProvider } from '@/app/ToastContext';
 
 function renderLogin() {
   return render(

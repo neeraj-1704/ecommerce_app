@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Leaf, Loader2, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useCategories, useProducts } from '../hooks/useQueries';
-import { useDebounce } from '../hooks/useDebounce';
-import type { CategoryId, SortOption } from '../types';
-import { CategoryPills } from '../components/product/CategoryPills';
-import { ProductCard } from '../components/product/ProductCard';
-import { ProductCardSkeleton } from '../components/ui/Skeleton';
-import { EmptyState } from '../components/ui/EmptyState';
-import { Button } from '../components/ui/Button';
+import { useCategories, useProducts } from '@/features/products';
+import { useDebounce } from '@/hooks/useDebounce';
+import type { CategoryId, SortOption } from '@/types';
+import { CategoryPills } from '@/features/products';
+import { ProductCard } from '@/features/products';
+import { ProductCardSkeleton } from '@/components/ui/Skeleton';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Button } from '@/components/ui/Button';
 
 const PAGE_SIZE = 12;
 

@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Calendar, CheckCircle2, MapPin, Package, Radio, Truck } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
-import { useOrders } from '../hooks/useQueries';
-import type { Order } from '../types';
-import { DELIVERY_SLOTS, cn, formatCurrency, formatDate } from '../lib/utils';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
-import { EmptyState } from '../components/ui/EmptyState';
-import { Skeleton } from '../components/ui/Skeleton';
-import { LiveDeliveryMap } from '../components/orders/LiveDeliveryMap';
+import { useAuth } from '@/features/auth';
+import { useToast } from '@/app/ToastContext';
+import { useOrders } from '@/features/orders';
+import type { Order } from '@/types';
+import { DELIVERY_SLOTS, cn, formatCurrency, formatDate } from '@/utils';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { LiveDeliveryMap } from '@/features/orders';
 
 const STATUS_STEPS: Order['status'][] = [
   'Confirmed',

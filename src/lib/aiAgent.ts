@@ -1,11 +1,11 @@
-import type { Product } from '../types';
+import type { Product } from '@/types';
 import {
   buildKnowledgeIndex,
   extractMaxPrice,
   retrieveRelevantChunks,
   type RetrievalResult,
 } from './ragEngine';
-import { formatCurrency } from './utils';
+import { formatCurrency } from '@/utils';
 
 export interface AgentAction {
   label: string;

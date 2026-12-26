@@ -11,32 +11,34 @@ import {
   Users,
 } from 'lucide-react';
 import {
-  useApproveChangeRequest,
-  useApproveUser,
   useCategories,
-  useChangeRequests,
   useCreateProduct,
   useDeleteProduct,
   useProducts,
+  useUpdateProduct,
+} from '@/features/products';
+import {
+  useApproveChangeRequest,
+  useApproveUser,
+  useChangeRequests,
   useRejectChangeRequest,
   useRejectUser,
   useSubmitChangeRequest,
-  useUpdateProduct,
   useUsers,
-} from '../hooks/useQueries';
-import type { ProductFormValues } from '../lib/validators';
-import type { CategoryId, Product } from '../types';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
-import { cn } from '../lib/utils';
-import { Button } from '../components/ui/Button';
-import { Skeleton } from '../components/ui/Skeleton';
-import { AdminAnalytics } from '../components/admin/AdminAnalytics';
-import { ProductsDataTable } from '../components/admin/ProductsDataTable';
-import { ProductApprovalsTab } from '../components/admin/ProductApprovalsTab';
-import { UserApprovalsTab } from '../components/admin/UserApprovalsTab';
-import { ProductFormModal } from '../components/admin/ProductFormModal';
-import { RejectReasonModal } from '../components/admin/RejectReasonModal';
+} from '@/features/admin';
+import type { ProductFormValues } from '@/lib/validators';
+import type { CategoryId, Product } from '@/types';
+import { useAuth } from '@/features/auth';
+import { useToast } from '@/app/ToastContext';
+import { cn } from '@/utils';
+import { Button } from '@/components/ui/Button';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { AdminAnalytics } from '@/features/admin';
+import { ProductsDataTable } from '@/features/admin';
+import { ProductApprovalsTab } from '@/features/admin';
+import { UserApprovalsTab } from '@/features/admin';
+import { ProductFormModal } from '@/features/admin';
+import { RejectReasonModal } from '@/features/admin';
 
 type AdminTab = 'products' | 'analytics' | 'approvals' | 'users';
 

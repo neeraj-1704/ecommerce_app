@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './App';
-import { installGlobalErrorHandlers } from './lib/errorLogger';
-import './i18n';
-import './index.css';
+import { App } from '@/app/App';
+import { installGlobalErrorHandlers } from '@/lib/errorLogger';
+import '@/lib/i18n';
+import '@/styles/index.css';
 
 installGlobalErrorHandlers();
 

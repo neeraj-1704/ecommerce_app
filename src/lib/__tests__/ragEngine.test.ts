@@ -5,7 +5,7 @@ import {
   retrieveRelevantChunks,
   tokenize,
 } from '../ragEngine';
-import type { Product } from '../../types';
+import type { Product } from '@/types';
 
 const mockProducts: Product[] = [
   {

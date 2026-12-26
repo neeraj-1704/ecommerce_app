@@ -10,11 +10,11 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useProducts } from '../../hooks/useQueries';
-import { useCartStore } from '../../store/useCartStore';
-import { useToast } from '../../context/ToastContext';
-import { runShoppingAgent, type AgentMessage } from '../../lib/aiAgent';
-import { cn, formatCurrency } from '../../lib/utils';
+import { useProducts } from '@/features/products';
+import { useCartStore } from '@/features/cart';
+import { useToast } from '@/app/ToastContext';
+import { runShoppingAgent, type AgentMessage } from '@/lib/aiAgent';
+import { cn, formatCurrency } from '@/utils';
 
 const STARTER_PROMPTS = [
   'Organic under $5',

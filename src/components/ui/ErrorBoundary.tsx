@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 import { Button } from './Button';
-import { logError } from '../../lib/errorLogger';
+import { logError } from '@/lib/errorLogger';
 
 interface Props {
   children: ReactNode;

@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Clock, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
-import { useCategories, useProducts } from '../hooks/useQueries';
-import { ProductCard } from '../components/product/ProductCard';
-import { ProductCardSkeleton } from '../components/ui/Skeleton';
-import { Button } from '../components/ui/Button';
+import { useCategories, useProducts } from '@/features/products';
+import { ProductCard } from '@/features/products';
+import { ProductCardSkeleton } from '@/components/ui/Skeleton';
+import { Button } from '@/components/ui/Button';
 
 export default function HomePage() {
   const { t } = useTranslation();
